@@ -16,12 +16,22 @@ export class OAuthClient {
 	}
 
 	authorizeURL(options: { redirect_uri: string; scope: string; state: string }) {
-		const { clientConfig } = this;
-		const { tokenHost, authorizePath } = clientConfig.target;
-		const { redirect_uri, scope, state } = options;
+    const { clientConfig } = this;
+    const { tokenHost, authorizePath } = clientConfig.target;
+    const { redirect_uri, scope, state } = options;
 
-		return `${tokenHost}${authorizePath}?response_type=code&client_id=${clientConfig.id}&redirect_uri=${redirect_uri}&scope=${scope}&state=${state}`;
-	}
+    const url = new URL(authorizePath, tokenHost);
+
+    url.search = new URLSearchParams({
+        response_type: 'code',
+        client_id: clientConfig.id.trim(),
+        redirect_uri,
+        scope,
+        state,
+    }).toString();
+
+    return url.toString();
+}
 
 	async getToken(options: { code: string; redirect_uri: string }) {
 		const { clientConfig } = this;
