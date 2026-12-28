@@ -16,7 +16,6 @@ name = "decap-proxy"
 # optional: uncomment the following line if you don't want wrangler to set up
 #           the worker to be available at the default workers.dev url of
 #               <worker-name>.<account-name>.workers.dev
-#           where <worker-name> is the "name" parameter configured above.
 #
 # workers_dev = false
 
@@ -48,7 +47,7 @@ GITHUB_REPO_PRIVATE = "1"             # Should be set to "1", if your website re
 # [browser]
 # binding = "MY_BROWSER"
 
-# Bind a D1 database. D1 is Cloudflare’s native serverless SQL database.
+# Bind a D1 database. D1 is Cloudflare’s native SQL database.
 # Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases
 # [[d1_databases]]
 # binding = "MY_DB"
@@ -61,8 +60,7 @@ GITHUB_REPO_PRIVATE = "1"             # Should be set to "1", if your website re
 # binding = "MY_DISPATCHER"
 # namespace = "my-namespace"
 
-# Bind a Durable Object. Durable objects are a scale-to-zero compute primitive based on the actor model.
-# Durable Objects can live for as long as needed. Use these when you need a long-running "server", such as in realtime apps.
+# Bind a Durable Object. Durable objects are a scale-to-zero compute primitive that can live for as long as needed.
 # Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects
 # [[durable_objects.bindings]]
 # name = "MY_DURABLE_OBJECT"
@@ -74,57 +72,49 @@ GITHUB_REPO_PRIVATE = "1"             # Should be set to "1", if your website re
 # tag = "v1"
 # new_classes = ["MyDurableObject"]
 
-# Bind a Hyperdrive configuration. Use to accelerate access to your existing databases from Cloudflare Workers.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#hyperdrive
+# Bind a Hyperdrive configuration.
+# Docs: https://developers.cloudflare.com/workers/configuration/hyperdrive/
 # [[hyperdrive]]
 # binding = "MY_HYPERDRIVE"
 # id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
-# Bind a KV Namespace. Use KV as persistent storage for small key-value pairs.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#kv-namespaces
+# Bind a KV Namespace.
+# Docs: https://developers.cloudflare.com/workers/configuration/kv-namespaces/
 # [[kv_namespaces]]
 # binding = "MY_KV_NAMESPACE"
 # id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
-# Bind an mTLS certificate. Use to present a client certificate when communicating with another service.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#mtls-certificates
+# Bind an mTLS certificate.
+# Docs: https://developers.cloudflare.com/workers/configuration/mtls-certificates/
 # [[mtls_certificates]]
 # binding = "MY_CERTIFICATE"
 # certificate_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 
-# Bind a Queue producer. Use this binding to schedule an arbitrary task that may be processed later by a Queue consumer.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#queues
+# Bind a Queue producer.
+# Docs: https://developers.cloudflare.com/workers/configuration/queues/
 # [[queues.producers]]
 # binding = "MY_QUEUE"
 # queue = "my-queue"
 
-# Bind a Queue consumer. Queue Consumers can retrieve tasks scheduled by Producers to act on them.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#queues
+# Bind a Queue consumer.
+# Docs: https://developers.cloudflare.com/workers/configuration/queues/
 # [[queues.consumers]]
 # queue = "my-queue"
 
-# Bind an R2 Bucket. Use R2 to store arbitrarily large blobs of data, such as files.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#r2-buckets
+# Bind an R2 Bucket.
+# Docs: https://developers.cloudflare.com/workers/configuration/r2-buckets/
 # [[r2_buckets]]
 # binding = "MY_BUCKET"
 # bucket_name = "my-bucket"
 
-# Bind another Worker service. Use this binding to call another Worker without network overhead.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
+# Bind another Worker service.
+# Docs: https://developers.cloudflare.com/workers/configuration/service-bindings/
 # [[services]]
 # binding = "MY_SERVICE"
 # service = "my-service"
 
-# Bind a Vectorize index. Use to store and query vector embeddings for semantic search, classification and other vector search use-cases.
-# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/#vectorize-indexes
+# Bind a Vectorize index.
+# Docs: https://developers.cloudflare.com/workers/configuration/vectorize/
 # [[vectorize]]
 # binding = "MY_INDEX"
 # index_name = "my-index"
-
-# Enable Cloudflare Workers Logs and per-invocation logs.
-[observability]
-redact_query_string = true
-
-[observability.logs]
-enabled = true
-invocation_logs = true
