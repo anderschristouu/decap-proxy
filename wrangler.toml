@@ -9,6 +9,9 @@ main = "src/index.ts"                 # entry point for the worker
 # will reach your worker.
 name = "decap-proxy"
 
+# Preserve dashboard-configured non-secret variables during deployments.
+keep_vars = true
+
 # optional: uncomment and alter the following lines if using a custom domain.
 #
 # route = { pattern = "decap.mydomain.com", zone_name = "mydomain.com", custom_domain = true }
