@@ -52,16 +52,42 @@ export class OAuthClient {
       }),
     });
 
-    const json = (await response.json()) as {
+    const responseText = await response.text();
+    let json: {
       access_token?: string;
       error?: string;
       error_description?: string;
-    };
+      message?: string;
+      documentation_url?: string;
+    } = {};
+
+    try {
+      json = JSON.parse(responseText);
+    } catch {
+      // Keep non-JSON response bodies out of logs; status and headers are still useful.
+    }
 
     if (!response.ok || !json.access_token) {
-      throw new Error(
-        `GitHub token exchange failed: ${json.error_description ?? json.error ?? response.status}`
-      );
+      const diagnostic = {
+        status: response.status,
+        statusText: response.statusText,
+        githubRequestId: response.headers.get('x-github-request-id'),
+        retryAfter: response.headers.get('retry-after'),
+        rateLimit: {
+          limit: response.headers.get('x-ratelimit-limit'),
+          remaining: response.headers.get('x-ratelimit-remaining'),
+          reset: response.headers.get('x-ratelimit-reset'),
+          used: response.headers.get('x-ratelimit-used'),
+          resource: response.headers.get('x-ratelimit-resource'),
+        },
+        error: json.error,
+        errorDescription: json.error_description,
+        message: json.message,
+        documentationUrl: json.documentation_url,
+      };
+
+      console.error('GitHub OAuth token exchange diagnostic:', diagnostic);
+      throw new Error(`GitHub token exchange failed: HTTP ${response.status}`);
     }
 
     return json.access_token;
