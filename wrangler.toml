@@ -120,3 +120,8 @@ GITHUB_REPO_PRIVATE = "1"             # Should be set to "1", if your website re
 # [[vectorize]]
 # binding = "MY_INDEX"
 # index_name = "my-index"
+
+# Enable Cloudflare Workers Logs and per-invocation logs.
+[observability.logs]
+enabled = true
+invocation_logs = true
