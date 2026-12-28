@@ -122,6 +122,9 @@ GITHUB_REPO_PRIVATE = "1"             # Should be set to "1", if your website re
 # index_name = "my-index"
 
 # Enable Cloudflare Workers Logs and per-invocation logs.
+[observability]
+redact_query_string = true
+
 [observability.logs]
 enabled = true
 invocation_logs = true
